@@ -1,0 +1,2937 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Python OOP Challenges | Pratyaksha Coding Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+:root{
+  --navy:#1B365D;
+  --dark:#0F223D;
+  --blue:#2563EB;
+  --light-blue:#3B82F6;
+  --pale:#E0F2FE;
+  --silver:#94A3B8;
+  --ink:#0F172A;
+  --coral:#EF4444;
+  --green:#22C55E;
+  --white:#FFFFFF;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:14px;
+  background:var(--dark);
+  color:var(--ink);
+  font-family:Montserrat,sans-serif;
+}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+header{
+  max-width:1380px;
+  margin:auto;
+  background:var(--navy);
+  border:2px solid var(--light-blue);
+  border-radius:16px 16px 0 0;
+  padding:14px 22px;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand img{
+  width:62px;
+  height:62px;
+  object-fit:contain;
+}
+
+.brand h2{
+  margin:0;
+  font-size:17px;
+  font-weight:800;
+}
+
+.brand p{
+  margin:6px 0 0;
+  font-size:11px;
+  color:#BFDBFE;
+  font-weight:600;
+}
+
+.progress{
+  background:var(--dark);
+  border:1px solid #ffffff25;
+  border-radius:12px;
+  padding:12px 17px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.progress strong{color:#93C5FD}
+
+main{
+  max-width:1380px;
+  margin:auto;
+  background:white;
+  border:2px solid var(--light-blue);
+  border-top:0;
+  border-radius:0 0 24px 24px;
+  min-height:700px;
+  padding:24px;
+}
+
+.slide{display:none}
+.slide.active{display:block}
+
+.center.active{
+  display:flex;
+  min-height:650px;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+h1{
+  font-size:40px;
+  margin:15px 0;
+  color:var(--navy);
+}
+
+h1 span{color:var(--blue)}
+
+.subtitle{
+  font-size:13px;
+  line-height:1.9;
+  color:#64748B;
+  max-width:600px;
+}
+
+.tag{
+  display:inline-block;
+  background:var(--pale);
+  color:var(--navy);
+  padding:9px 13px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.btn{
+  border:0;
+  padding:11px 17px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.btn:hover:not(:disabled){
+  transform:translateY(-2px);
+}
+
+.primary{
+  background:var(--blue);
+  color:white;
+}
+
+.navy{
+  background:var(--navy);
+  color:white;
+}
+
+.light{
+  background:#EFF6FF;
+  border:1px solid #BFDBFE;
+  color:var(--navy);
+}
+
+.topline,.bottomline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:18px;
+  margin:18px 0;
+}
+
+.panel{
+  min-width:0;
+  padding:18px;
+  border:1.5px solid #BFDBFE;
+  border-radius:16px;
+  box-shadow:0 5px 18px #1B365D09;
+}
+
+.panel h2{
+  font-size:21px;
+  color:var(--navy);
+  margin:0 0 8px;
+}
+
+.small-heading{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--blue);
+  text-transform:uppercase;
+  margin:0 0 10px;
+}
+
+.task{
+  font-size:12px;
+  line-height:1.8;
+  color:#475569;
+}
+
+.steps{
+  display:grid;
+  gap:7px;
+  margin:14px 0;
+}
+
+.step{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  background:#F8FAFC;
+  padding:9px;
+  border-radius:8px;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.step-number{
+  background:var(--navy);
+  color:white;
+  min-width:23px;
+  height:23px;
+  border-radius:6px;
+  display:grid;
+  place-items:center;
+  font-size:10px;
+  font-weight:800;
+}
+
+code{
+  font-family:"Fira Code",monospace;
+  color:var(--blue);
+  font-size:.95em;
+}
+
+.visual{
+  border:1px solid #BFDBFE;
+  background:#F8FAFC;
+  padding:10px;
+  border-radius:13px;
+}
+
+.scene{
+  height:275px;
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+}
+
+.scene-message{
+  min-height:30px;
+  text-align:center;
+  margin-top:12px;
+  font-size:12px;
+  color:var(--navy);
+  font-weight:700;
+}
+
+.editor{
+  width:100%;
+  height:430px;
+  min-height:280px;
+  resize:vertical;
+  border:0;
+  outline:0;
+  background:#0F172A;
+  color:#E2E8F0;
+  padding:15px;
+  border-radius:10px;
+  font:12px/1.8 "Fira Code",monospace;
+  tab-size:4;
+}
+
+.editor:focus{
+  box-shadow:0 0 0 3px #60A5FA55;
+}
+
+.input-box{
+  background:#F8FAFC;
+  border:1px solid #DBEAFE;
+  border-radius:10px;
+  padding:12px;
+  margin-top:10px;
+}
+
+.input-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.field label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:5px;
+  color:var(--navy);
+}
+
+.field input,.field select{
+  width:100%;
+  padding:9px;
+  border:1px solid #CBD5E1;
+  border-radius:7px;
+  background:white;
+  font-size:12px;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+
+.output{
+  background:#0F172A;
+  color:#E2E8F0;
+  border-radius:10px;
+  padding:13px;
+  margin-top:10px;
+  min-height:80px;
+  max-height:210px;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:11px/1.8 "Fira Code",monospace;
+}
+
+.feedback{
+  font-size:11px;
+  font-weight:700;
+  line-height:1.7;
+  min-height:25px;
+  margin-top:10px;
+}
+
+.feedback.good{color:#15803D}
+.feedback.bad{color:#DC2626}
+
+.save-tip{
+  font-size:10px;
+  line-height:1.7;
+  color:#64748B;
+  margin-top:8px;
+}
+
+.map{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:18px 0;
+}
+
+.map-node{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  min-width:100px;
+}
+
+.map-circle{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:#F1F5F9;
+  color:#94A3B8;
+  border:2px solid #CBD5E1;
+  display:grid;
+  place-items:center;
+  font-size:14px;
+  font-weight:800;
+}
+
+.map-node.current .map-circle{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:white;
+  box-shadow:0 0 0 5px #DBEAFE;
+}
+
+.map-node.done .map-circle{
+  background:#16A34A;
+  border-color:#16A34A;
+  color:white;
+}
+
+.map-node small{
+  font-size:10px;
+  font-weight:700;
+  color:var(--navy);
+}
+
+.connector{
+  width:45px;
+  height:3px;
+  background:#CBD5E1;
+  margin-bottom:19px;
+}
+
+.connector.done{background:#22C55E}
+
+.navigation{
+  max-width:1380px;
+  margin:13px auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.nav-info{
+  color:#BFDBFE;
+  font-size:12px;
+  font-weight:600;
+}
+
+.hint-box{
+  display:none;
+  padding:12px;
+  background:#EFF6FF;
+  border-left:4px solid var(--blue);
+  border-radius:7px;
+  margin-top:10px;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.hint-box.open{display:block}
+
+/* Intro cards */
+
+.intro-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  max-width:780px;
+  width:100%;
+  margin:25px 0;
+}
+
+.intro-card{
+  border:1.5px solid #BFDBFE;
+  border-radius:16px;
+  padding:22px 12px;
+  background:#F8FAFC;
+}
+
+.intro-card svg{
+  width:100px;
+  height:90px;
+}
+
+.intro-card h3{
+  color:var(--navy);
+  font-size:14px;
+}
+
+.intro-card p{
+  font-size:11px;
+  color:#64748B;
+}
+
+/* BANK SCENE */
+
+.bank-scene{
+  background:linear-gradient(145deg,#0F223D,#1B365D);
+  padding:20px;
+}
+
+.bank-card{
+  max-width:310px;
+  margin:0 auto;
+  background:linear-gradient(135deg,#2563EB,#60A5FA);
+  color:white;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 12px 25px #0003;
+}
+
+.bank-card small{
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:700;
+}
+
+.bank-balance{
+  font-size:34px;
+  font-weight:800;
+  margin:12px 0;
+}
+
+.bank-chip{
+  width:39px;
+  height:29px;
+  border-radius:6px;
+  background:linear-gradient(135deg,#FDE68A,#D4A846);
+  border:1px solid #FACC15;
+}
+
+.bank-lock{
+  float:right;
+  width:34px;
+  height:38px;
+  position:relative;
+}
+
+.bank-lock:before{
+  content:"";
+  position:absolute;
+  width:19px;
+  height:20px;
+  left:7px;
+  top:0;
+  border:4px solid #BFDBFE;
+  border-radius:14px 14px 0 0;
+}
+
+.bank-lock:after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  width:34px;
+  height:23px;
+  border-radius:5px;
+  background:#DBEAFE;
+}
+
+.transaction{
+  max-width:310px;
+  margin:16px auto;
+  text-align:center;
+  padding:10px;
+  background:#ffffff15;
+  border:1px solid #ffffff30;
+  border-radius:8px;
+  color:white;
+  font-size:12px;
+  font-weight:700;
+}
+
+.transaction.success{
+  background:#16A34A;
+}
+
+.transaction.error{
+  background:#DC2626;
+}
+
+.balance-pulse{
+  animation:balancePulse .6s ease;
+}
+
+@keyframes balancePulse{
+  50%{transform:scale(1.1);color:#BBF7D0}
+}
+
+/* VEHICLE SCENE */
+
+.vehicle-scene{
+  background:linear-gradient(#BFDBFE 0 60%,#86EFAC 60%);
+}
+
+.road{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:90px;
+  background:#334155;
+  border-top:5px solid #64748B;
+}
+
+.road:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:40px;
+  height:5px;
+  background:repeating-linear-gradient(
+    90deg,#F8FAFC 0 40px,transparent 40px 75px
+  );
+}
+
+.vehicle{
+  position:absolute;
+  left:8%;
+  bottom:28px;
+  width:145px;
+  transition:left 1.5s ease;
+  z-index:2;
+}
+
+.vehicle.drive{left:calc(100% - 155px)}
+
+.wheel{
+  transform-box:fill-box;
+  transform-origin:center;
+}
+
+.vehicle.drive .wheel{
+  animation:spin .6s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.rental-board{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  border-radius:12px;
+  padding:13px 20px;
+  box-shadow:0 4px 10px #0001;
+  text-align:center;
+  min-width:160px;
+}
+
+.rental-board small{
+  font-size:10px;
+  color:#64748B;
+  font-weight:700;
+}
+
+.rental-board strong{
+  display:block;
+  margin-top:7px;
+  font-size:23px;
+  color:var(--navy);
+}
+
+/* SMART HOME SCENE */
+
+.home-scene{
+  background:#DCE6F3;
+  transition:background .7s;
+}
+
+.home-scene.lit{
+  background:#FFF1B8;
+}
+
+.room-floor{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:60px;
+  background:repeating-linear-gradient(
+    90deg,#B99B79 0 49px,#A78B6C 50px 52px
+  );
+}
+
+.room-window{
+  position:absolute;
+  top:45px;
+  left:25px;
+  width:90px;
+  height:95px;
+  border:7px solid white;
+  background:linear-gradient(#60A5FA,#BFDBFE);
+  box-shadow:0 3px 5px #0002;
+}
+
+.room-window:before,.room-window:after{
+  content:"";
+  position:absolute;
+  background:white;
+}
+
+.room-window:before{
+  width:5px;
+  height:100%;
+  left:50%;
+}
+
+.room-window:after{
+  width:100%;
+  height:5px;
+  top:50%;
+}
+
+.bulb{
+  position:absolute;
+  left:40%;
+  top:38px;
+  width:45px;
+  height:52px;
+  border-radius:50%;
+  background:#94A3B8;
+  border:3px solid #64748B;
+  transition:.5s;
+}
+
+.bulb:before{
+  content:"";
+  position:absolute;
+  top:-22px;
+  left:16px;
+  width:8px;
+  height:22px;
+  background:#334155;
+}
+
+.bulb.on{
+  background:#FDE047;
+  border-color:#EAB308;
+  box-shadow:0 0 35px 25px #FDE04780;
+}
+
+.fan{
+  position:absolute;
+  right:15%;
+  top:60px;
+  width:100px;
+  height:100px;
+}
+
+.fan svg{width:100%;height:100%}
+
+.fan.on svg{
+  animation:spin .5s linear infinite;
+}
+
+.sofa{
+  position:absolute;
+  bottom:40px;
+  left:24%;
+  width:145px;
+  height:68px;
+  border-radius:18px 18px 7px 7px;
+  background:#2563EB;
+  border-bottom:12px solid #1E40AF;
+  box-shadow:0 5px 0 #0002;
+}
+
+.sofa:before,.sofa:after{
+  content:"";
+  position:absolute;
+  width:23px;
+  height:47px;
+  bottom:0;
+  border-radius:8px;
+  background:#1D4ED8;
+}
+
+.sofa:before{left:-7px}
+.sofa:after{right:-7px}
+
+.device-status{
+  position:absolute;
+  bottom:12px;
+  left:10px;
+  right:10px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+.device-status span{
+  background:white;
+  padding:7px 10px;
+  border-radius:7px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.expected{
+  margin-top:12px;
+  background:#F1F5F9;
+  border:1px solid #E2E8F0;
+  border-radius:9px;
+  padding:12px;
+}
+
+.expected pre{
+  white-space:pre-wrap;
+  font:11px/1.7 "Fira Code",monospace;
+  margin:0;
+  color:var(--navy);
+}
+
+.finish-cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin:20px 0;
+}
+
+.finish-card{
+  border:1px solid #BFDBFE;
+  background:#F8FAFC;
+  border-radius:12px;
+  padding:18px;
+  min-width:190px;
+}
+
+.finish-card h3{
+  font-size:13px;
+  color:var(--navy);
+}
+
+@media(max-width:950px){
+  .workspace{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+  main{padding:14px}
+  header{padding:12px}
+  .brand h2{font-size:12px}
+  .brand img{width:43px;height:43px}
+  .progress{font-size:10px;padding:8px}
+  h1{font-size:28px}
+  .intro-cards{grid-template-columns:1fr}
+  .map-node{min-width:70px}
+  .map-node small{font-size:8px}
+  .connector{width:15px}
+  .panel{padding:12px}
+  .nav-info{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logooutcut.png" alt="Academy Logo">
+    <div>
+      <h2>PRATYAKSHA CODING ACADEMY</h2>
+      <p>Python • Object-Oriented Programming</p>
+    </div>
+  </div>
+
+  <div class="progress">
+    Completed:
+    <strong id="progress">0</strong> / 3
+  </div>
+</header>
+
+<main>
+
+<section id="intro" class="slide active center">
+
+  <span class="tag">PYTHON OOP CHALLENGES</span>
+
+  <h1>Object-Oriented <span>Code Quest</span></h1>
+
+  <p class="subtitle">
+    Build three real-world Python systems.
+    Write your code, test it and bring each system to life.
+  </p>
+
+  <div class="intro-cards">
+
+    <div class="intro-card">
+      <svg viewBox="0 0 120 100">
+        <rect x="8" y="20" width="104" height="65"
+          rx="12" fill="#2563EB"/>
+        <rect x="20" y="33" width="25" height="20"
+          rx="4" fill="#FDE68A"/>
+        <rect x="20" y="65" width="52" height="5"
+          rx="2" fill="#BFDBFE"/>
+        <path d="M82 45V35A10 10 0 0 1 102 35V45"
+          fill="none" stroke="white" stroke-width="5"/>
+        <rect x="77" y="44" width="30" height="24"
+          rx="5" fill="white"/>
+      </svg>
+      <h3>Encapsulation</h3>
+      <p>Protect and manage data</p>
+    </div>
+
+    <div class="intro-card">
+      <svg viewBox="0 0 120 100">
+        <rect x="42" y="7" width="36" height="25"
+          rx="6" fill="#1B365D"/>
+        <path d="M60 32V48H25V65M60 48H95V65"
+          stroke="#2563EB" stroke-width="4" fill="none"/>
+        <rect x="7" y="65" width="36" height="25"
+          rx="6" fill="#60A5FA"/>
+        <rect x="77" y="65" width="36" height="25"
+          rx="6" fill="#60A5FA"/>
+      </svg>
+      <h3>Inheritance</h3>
+      <p>Reuse existing code</p>
+    </div>
+
+    <div class="intro-card">
+      <svg viewBox="0 0 120 100">
+        <rect x="15" y="12" width="90" height="76"
+          rx="12" fill="#1B365D"/>
+        <circle cx="60" cy="49" r="23"
+          stroke="#93C5FD" stroke-width="7" fill="none"/>
+        <path d="M60 20V48"
+          stroke="white" stroke-width="8"
+          stroke-linecap="round"/>
+      </svg>
+      <h3>Abstraction</h3>
+      <p>Define a common interface</p>
+    </div>
+
+  </div>
+
+  <button class="btn primary" onclick="start()">
+    Begin Challenges →
+  </button>
+
+</section>
+
+<section id="challenge" class="slide">
+
+  <div class="topline">
+    <span class="tag" id="counter"></span>
+    <span class="tag" id="concept"></span>
+  </div>
+
+  <div class="map" id="map"></div>
+
+  <div class="workspace">
+
+    <div class="panel">
+
+      <h2 id="challengeTitle"></h2>
+      <p class="task" id="task"></p>
+
+      <div class="small-heading">Your Coding Tasks</div>
+      <div class="steps" id="steps"></div>
+
+      <div class="small-heading">Animated Output</div>
+
+      <div class="visual">
+        <div id="scene" class="scene"></div>
+        <div id="sceneMessage" class="scene-message">
+          Run your code to begin.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn light" onclick="replay()">
+          Replay Animation
+        </button>
+        <button class="btn light" onclick="toggleHint()">
+          Show Hint
+        </button>
+      </div>
+
+      <div id="hintBox" class="hint-box"></div>
+
+      <div class="expected">
+        <div class="small-heading">
+          Expected Output for Current Input
+        </div>
+        <pre id="expectedOutput"></pre>
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="small-heading">Python Code Editor</div>
+
+      <textarea id="editor"
+        class="editor"
+        spellcheck="false"
+        aria-label="Python code editor"></textarea>
+
+      <div class="input-box">
+        <div class="small-heading">Test Your Program</div>
+        <div class="input-grid" id="inputGrid"></div>
+      </div>
+
+      <div class="actions">
+
+        <button id="runBtn"
+          class="btn primary"
+          onclick="runCode()">
+          Run Code
+        </button>
+
+        <button id="copyBtn"
+          class="btn navy"
+          onclick="copyCode()">
+          Copy Code
+        </button>
+
+        <button id="resetBtn"
+          class="btn light"
+          onclick="resetCode()">
+          Reset
+        </button>
+
+      </div>
+
+      <div class="save-tip">
+        Copy your Python program and save it in CodeHS.
+      </div>
+
+      <div class="output" id="output">
+        Python output will appear here...
+      </div>
+
+      <div id="feedback"
+        class="feedback"
+        aria-live="polite"></div>
+
+    </div>
+
+  </div>
+
+  <div class="bottomline">
+
+    <span class="tag" id="statusTag">
+      Challenge in progress
+    </span>
+
+    <button id="nextBtn"
+      class="btn primary"
+      onclick="nextChallenge()" disabled>
+      Next Challenge →
+    </button>
+
+  </div>
+
+</section>
+
+<section id="finish" class="slide center">
+
+  <span class="tag">ALL CHALLENGES COMPLETED</span>
+
+  <svg viewBox="0 0 160 150" width="150">
+    <path d="M45 20H115V60Q115 100 80 105
+      Q45 100 45 60Z" fill="#EAB308"/>
+    <path d="M45 30H20V45Q20 75 48 75
+      M115 30H140V45Q140 75 112 75"
+      fill="none" stroke="#CA8A04" stroke-width="10"/>
+    <rect x="73" y="100" width="14" height="24"
+      fill="#CA8A04"/>
+    <rect x="48" y="123" width="64" height="14"
+      rx="4" fill="#1B365D"/>
+    <path d="M80 35L88 51L106 54L93 67L96 85
+      L80 77L64 85L67 67L54 54L72 51Z"
+      fill="#FEF3C7"/>
+  </svg>
+
+  <h1>OOP <span>Master!</span></h1>
+
+  <p class="subtitle">
+    You have successfully built three Python systems.
+  </p>
+
+  <div class="finish-cards" id="finishCards"></div>
+
+  <button class="btn primary" onclick="restart()">
+    Start Again
+  </button>
+
+</section>
+
+</main>
+
+<div class="navigation">
+
+  <button id="prevNav"
+    class="btn navy"
+    onclick="previous()" disabled>
+    ← Previous
+  </button>
+
+  <span id="navInfo" class="nav-info">
+    Python OOP Challenges
+  </span>
+
+  <button id="nextNav"
+    class="btn navy"
+    onclick="forward()">
+    Next →
+  </button>
+
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const challenges = [
+
+/* ==========================================
+   CHALLENGE 1 — ENCAPSULATION
+========================================== */
+
+{
+  title:"Smart Bank Account",
+  concept:"Encapsulation",
+  task:"Build a bank account that protects its balance. Money can only be added or withdrawn through methods.",
+
+  steps:[
+    "Create a BankAccount class with a constructor that accepts balance.",
+    "Store the balance in a private attribute called __balance.",
+    "Create deposit(amount). Add the amount only if it is positive.",
+    "Create withdraw(amount). Withdraw only if the amount is positive and does not exceed the balance. Return True if successful, otherwise False.",
+    "Create get_balance() to return the private balance.",
+    "Create an object using the inputs. Deposit money, attempt a withdrawal and display the results."
+  ],
+
+  hint:"Use self.__balance inside the class. Your withdrawal method needs to check two conditions before changing the balance.",
+
+  fields:[
+    {label:"Starting balance",value:"1000",type:"number",min:0,max:100000},
+    {label:"Deposit amount",value:"500",type:"number",min:-100000,max:100000},
+    {label:"Withdrawal amount",value:"300",type:"number",min:-100000,max:100000}
+  ],
+
+  starter:`# SMART BANK ACCOUNT
+# Challenge 1: Encapsulation
+
+# Create the BankAccount class
+
+# Define the constructor
+
+# Create deposit(amount)
+
+# Create withdraw(amount)
+
+# Create get_balance()
+
+
+# Get the user's inputs
+balance = int(input("Starting balance: "))
+deposit_amount = int(input("Deposit: "))
+withdraw_amount = int(input("Withdrawal: "))
+
+# Create a BankAccount object
+
+# Print the starting balance
+
+# Deposit money and print the updated balance
+
+# Attempt the withdrawal
+# Print "Withdrawal successful" or "Withdrawal denied"
+
+# Print the final balance
+`,
+
+  tests:[
+    ["1000","500","300"],
+    ["200","100","500"],
+    ["500","0","500"],
+    ["0","100","100"],
+    ["500","-100","200"],
+    ["500","100","-50"],
+    ["500","100","0"]
+  ],
+
+  expected:v=>{
+    const initial=Number(v[0]);
+    const deposit=Number(v[1]);
+    const withdraw=Number(v[2]);
+
+    const updated=initial+(deposit>0?deposit:0);
+
+    const allowed=withdraw>0 && withdraw<=updated;
+
+    const final=allowed?updated-withdraw:updated;
+
+    return [
+      `Starting balance: ${initial}`,
+      `After deposit: ${updated}`,
+      allowed?"Withdrawal successful":"Withdrawal denied",
+      `Final balance: ${final}`
+    ];
+  },
+
+  check:`account = BankAccount(100)
+assert hasattr(account, "_BankAccount__balance"), "Use the private attribute __balance."
+assert not hasattr(account, "balance"), "Do not expose balance as a public attribute."
+assert account.get_balance() == 100, "Check the constructor."
+account.deposit(50)
+assert account.get_balance() == 150, "Check deposit()."
+account.deposit(-20)
+assert account.get_balance() == 150, "Negative deposits must not change the balance."
+assert account.withdraw(40) is True, "A successful withdrawal must return True."
+assert account.get_balance() == 110, "Check the balance after withdrawal."
+assert account.withdraw(200) is False, "Reject withdrawals greater than the balance."
+assert account.withdraw(-10) is False, "Reject negative withdrawals."
+assert account.withdraw(0) is False, "Reject zero withdrawals."
+assert account.get_balance() == 110, "Rejected withdrawals must not change the balance."
+`
+},
+
+/* ==========================================
+   CHALLENGE 2 — INHERITANCE
+========================================== */
+
+{
+  title:"Vehicle Rental System",
+  concept:"Inheritance",
+  task:"Create a rental system that shares common vehicle information while supporting cars and bikes with different rental rates.",
+
+  steps:[
+    "Create a parent class Vehicle. Its constructor accepts name and rate.",
+    "Store name and rate as instance attributes.",
+    "Create rental_cost(days) in Vehicle. Return rate multiplied by days.",
+    "Create a child class Car that inherits Vehicle. Its constructor accepts name and uses super() to set the rate to 1000.",
+    "Create a child class Bike that inherits Vehicle. Its constructor accepts name and uses super() to set the rate to 400.",
+    "Use the inputs to create the correct object and print its name, daily rate and total rental cost."
+  ],
+
+  hint:"The rental_cost() method belongs in the parent class. Both child classes can use it without writing the same method again.",
+
+  fields:[
+    {
+      label:"Vehicle type",
+      value:"car",
+      type:"select",
+      options:["car","bike"]
+    },
+    {
+      label:"Vehicle name",
+      value:"Explorer",
+      type:"text"
+    },
+    {
+      label:"Rental days",
+      value:"3",
+      type:"number",
+      min:1,
+      max:30
+    }
+  ],
+
+  starter:`# VEHICLE RENTAL SYSTEM
+# Challenge 2: Inheritance
+
+# Create the parent class Vehicle
+
+# Define the constructor
+
+# Define rental_cost(days)
+
+
+# Create the child class Car
+# Use super() to set the daily rate to 1000
+
+
+# Create the child class Bike
+# Use super() to set the daily rate to 400
+
+
+# Get the user's inputs
+vehicle_type = input("Car or bike: ")
+name = input("Vehicle name: ")
+days = int(input("Rental days: "))
+
+# Create the correct vehicle object
+
+# Print the vehicle name
+
+# Print the daily rate
+
+# Print the total rental cost
+`,
+
+  tests:[
+    ["car","Explorer","3"],
+    ["bike","Rider","5"],
+    ["car","City","1"],
+    ["bike","Swift","7"],
+    ["car","Voyager","10"]
+  ],
+
+  expected:v=>{
+    const rate=v[0]==="car"?1000:400;
+
+    return [
+      `Vehicle: ${v[1]}`,
+      `Daily rate: ${rate}`,
+      `Total cost: ${rate*Number(v[2])}`
+    ];
+  },
+
+  check:`assert issubclass(Car, Vehicle), "Car must inherit Vehicle."
+assert issubclass(Bike, Vehicle), "Bike must inherit Vehicle."
+assert "rental_cost" in Vehicle.__dict__, "Define rental_cost() in Vehicle."
+assert Car.rental_cost is Vehicle.rental_cost, "Car should reuse the inherited rental_cost() method."
+assert Bike.rental_cost is Vehicle.rental_cost, "Bike should reuse the inherited rental_cost() method."
+car = Car("Test Car")
+bike = Bike("Test Bike")
+assert car.name == "Test Car", "Check the Car constructor."
+assert bike.name == "Test Bike", "Check the Bike constructor."
+assert car.rate == 1000, "Car rate must be 1000."
+assert bike.rate == 400, "Bike rate must be 400."
+assert car.rental_cost(4) == 4000, "Check rental cost for Car."
+assert bike.rental_cost(3) == 1200, "Check rental cost for Bike."
+import ast
+tree = ast.parse(__student_code__)
+for class_name in ("Car", "Bike"):
+    nodes = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef) and node.name == class_name]
+    assert nodes, "Missing child class."
+    assert any(isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "super" for node in ast.walk(nodes[0])), "Use super() in both child classes."
+`
+},
+
+/* ==========================================
+   CHALLENGE 3 — ABSTRACTION
+========================================== */
+
+{
+  title:"Smart Home Controller",
+  concept:"Abstraction",
+  task:"Create a common controller for smart home devices. Every device must implement the same actions, but each device performs them differently.",
+
+  steps:[
+    "Import ABC and abstractmethod from the abc module.",
+    "Create an abstract class Device that inherits ABC.",
+    "Declare two abstract methods: turn_on() and turn_off().",
+    "Create Light and Fan classes that inherit Device.",
+    "Implement both methods in each child class. Return the correct device status as a string.",
+    "Create the selected device using input. Call the appropriate method and print the returned status."
+  ],
+
+  hint:"Use @abstractmethod above each abstract method in Device. Both Light and Fan must implement turn_on() and turn_off() before objects can be created.",
+
+  fields:[
+    {
+      label:"Select device",
+      value:"light",
+      type:"select",
+      options:["light","fan"]
+    },
+    {
+      label:"Select action",
+      value:"on",
+      type:"select",
+      options:["on","off"]
+    }
+  ],
+
+  starter:`# SMART HOME CONTROLLER
+# Challenge 3: Abstraction
+
+# Import ABC and abstractmethod
+
+
+# Create abstract class Device
+
+# Declare abstract method turn_on()
+
+# Declare abstract method turn_off()
+
+
+# Create class Light
+# Implement turn_on()
+# Implement turn_off()
+
+
+# Create class Fan
+# Implement turn_on()
+# Implement turn_off()
+
+
+# Get the user's inputs
+device_type = input("Light or fan: ")
+action = input("On or off: ")
+
+# Create the correct device object
+
+# Call the appropriate method
+
+# Print the returned device status
+`,
+
+  tests:[
+    ["light","on"],
+    ["light","off"],
+    ["fan","on"],
+    ["fan","off"]
+  ],
+
+  expected:v=>{
+    const device=v[0]==="light"?"Light":"Fan";
+    return [`${device} is ${v[1].toUpperCase()}`];
+  },
+
+  check:`from abc import ABC
+import inspect
+assert issubclass(Device, ABC), "Device must inherit ABC."
+assert inspect.isabstract(Device), "Device must be an abstract class."
+assert {"turn_on", "turn_off"}.issubset(Device.__abstractmethods__), "Both methods must be abstract."
+assert issubclass(Light, Device), "Light must inherit Device."
+assert issubclass(Fan, Device), "Fan must inherit Device."
+assert not inspect.isabstract(Light), "Implement all abstract methods in Light."
+assert not inspect.isabstract(Fan), "Implement all abstract methods in Fan."
+light = Light()
+fan = Fan()
+assert light.turn_on() == "Light is ON", "Check Light.turn_on()."
+assert light.turn_off() == "Light is OFF", "Check Light.turn_off()."
+assert fan.turn_on() == "Fan is ON", "Check Fan.turn_on()."
+assert fan.turn_off() == "Fan is OFF", "Check Fan.turn_off()."
+`
+}
+
+];
+
+/* ==========================================
+   APPLICATION STATE
+========================================== */
+
+let current=-1;
+let completed=new Set();
+let savedCode={};
+let savedInputs={};
+let lastRun={};
+
+let running=false;
+let worker=null;
+let pending=new Map();
+let requestId=0;
+
+let timers=[];
+let animationToken=0;
+
+const STORAGE_KEY="pratyaksha_oop_challenges_v1";
+
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      completed:[...completed],
+      savedCode,
+      savedInputs
+    }));
+  }catch(error){}
+}
+
+function loadProgress(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return;
+
+    const data=JSON.parse(raw);
+
+    completed=new Set(
+      (data.completed||[]).filter(i=>
+        Number.isInteger(i)&&i>=0&&i<3
+      )
+    );
+
+    savedCode=data.savedCode||{};
+    savedInputs=data.savedInputs||{};
+  }catch(error){}
+}
+
+function schedule(fn,delay){
+  const token=animationToken;
+
+  timers.push(setTimeout(()=>{
+    if(token===animationToken)fn();
+  },delay));
+}
+
+function clearAnimation(){
+  animationToken++;
+  timers.forEach(clearTimeout);
+  timers=[];
+}
+
+function show(id){
+  document.querySelectorAll(".slide").forEach(slide=>{
+    slide.classList.remove("active");
+  });
+
+  $(id).classList.add("active");
+  updateNav();
+}
+
+function start(){
+  current=challenges.findIndex((_,i)=>!completed.has(i));
+
+  if(current===-1)current=0;
+
+  render();
+}
+
+/* ==========================================
+   CHALLENGE MAP
+========================================== */
+
+function renderMap(){
+
+  $("map").innerHTML=challenges.map((c,i)=>{
+
+    const state=completed.has(i)
+      ?"done"
+      :i===current?"current":"";
+
+    const connector=i<2
+      ?`<div class="connector ${
+          completed.has(i)?"done":""
+        }"></div>`
+      :"";
+
+    return `
+      <div class="map-node ${state}">
+        <div class="map-circle">
+          ${completed.has(i)?"✓":i+1}
+        </div>
+        <small>${c.concept}</small>
+      </div>
+      ${connector}
+    `;
+
+  }).join("");
+}
+
+/* ==========================================
+   INPUTS AND EXPECTED OUTPUT
+========================================== */
+
+function renderInputs(){
+
+  const grid=$("inputGrid");
+  grid.replaceChildren();
+
+  challenges[current].fields.forEach((field,i)=>{
+
+    const wrapper=document.createElement("div");
+    wrapper.className="field";
+
+    const label=document.createElement("label");
+    label.textContent=field.label;
+    label.htmlFor=`field${i}`;
+
+    let input;
+
+    if(field.type==="select"){
+
+      input=document.createElement("select");
+
+      field.options.forEach(value=>{
+        const option=document.createElement("option");
+        option.value=value;
+        option.textContent=value;
+        input.appendChild(option);
+      });
+
+    }else{
+
+      input=document.createElement("input");
+      input.type=field.type;
+
+      if(field.type==="number"){
+        input.min=field.min;
+        input.max=field.max;
+        input.step="1";
+      }
+
+    }
+
+    input.id=`field${i}`;
+
+    input.value=savedInputs[current]?.[i]
+      ??field.value;
+
+    input.addEventListener("input",()=>{
+
+      savedInputs[current]=getValues();
+      saveProgress();
+      updateExpected();
+
+    });
+
+    wrapper.append(label,input);
+    grid.appendChild(wrapper);
+
+  });
+
+}
+
+function getValues(){
+
+  return challenges[current].fields.map((_,i)=>
+    $(`field${i}`).value.trim()
+  );
+
+}
+
+function validInputs(values){
+
+  return challenges[current].fields.every((field,i)=>{
+
+    const value=values[i];
+
+    if(value==="")return false;
+
+    if(field.type==="number"){
+
+      if(!/^-?\d+$/.test(value))return false;
+
+      const n=Number(value);
+
+      return Number.isInteger(n)
+        &&n>=field.min
+        &&n<=field.max;
+
+    }
+
+    if(field.type==="select"){
+      return field.options.includes(value);
+    }
+
+    return value.length<=50;
+
+  });
+
+}
+
+function updateExpected(){
+
+  const values=getValues();
+
+  $("expectedOutput").textContent=validInputs(values)
+    ?challenges[current].expected(values).join("\n")
+    :"Enter valid test inputs.";
+
+}
+
+/* ==========================================
+   RENDER CHALLENGE
+========================================== */
+
+function render(){
+
+  clearAnimation();
+
+  if(current<0){
+    show("intro");
+    return;
+  }
+
+  if(current>=3){
+    finish();
+    return;
+  }
+
+  const c=challenges[current];
+
+  $("counter").textContent=`Challenge ${current+1} of 3`;
+  $("concept").textContent=c.concept;
+  $("challengeTitle").textContent=c.title;
+  $("task").textContent=c.task;
+
+  $("steps").replaceChildren();
+
+  c.steps.forEach((step,i)=>{
+
+    const item=document.createElement("div");
+    item.className="step";
+
+    const number=document.createElement("span");
+    number.className="step-number";
+    number.textContent=i+1;
+
+    const text=document.createElement("span");
+    text.textContent=step;
+
+    item.append(number,text);
+    $("steps").appendChild(item);
+
+  });
+
+  $("editor").value=savedCode[current]??c.starter;
+
+  $("hintBox").textContent=c.hint;
+  $("hintBox").classList.remove("open");
+
+  $("output").textContent="Python output will appear here...";
+  $("feedback").textContent="";
+  $("feedback").className="feedback";
+
+  $("nextBtn").disabled=!completed.has(current);
+
+  $("nextBtn").textContent=current===2
+    ?"Finish Challenges →"
+    :"Next Challenge →";
+
+  $("statusTag").textContent=completed.has(current)
+    ?"Challenge completed"
+    :"Challenge in progress";
+
+  renderMap();
+  renderInputs();
+  updateExpected();
+  buildScene();
+
+  show("challenge");
+
+}
+
+function toggleHint(){
+  $("hintBox").classList.toggle("open");
+}
+
+/* ==========================================
+   SVG VEHICLES
+========================================== */
+
+function carSVG(){
+
+  return `
+  <svg viewBox="0 0 180 100">
+
+    <path d="M15 48L42 20H125L155 48Z"
+      fill="#2563EB"/>
+
+    <path d="M47 26H79V45H29Z"
+      fill="#BFDBFE"/>
+
+    <path d="M85 26H121L143 45H85Z"
+      fill="#BFDBFE"/>
+
+    <rect x="7" y="45" width="166" height="33"
+      rx="12" fill="#2563EB"/>
+
+    <rect x="154" y="51" width="15" height="10"
+      rx="3" fill="#FEF3C7"/>
+
+    <rect x="9" y="51" width="12" height="10"
+      rx="3" fill="#EF4444"/>
+
+    <g class="wheel">
+      <circle cx="42" cy="78" r="18" fill="#0F172A"/>
+      <circle cx="42" cy="78" r="9" fill="#94A3B8"/>
+      <path d="M42 69V87M33 78H51"
+        stroke="#E2E8F0" stroke-width="3"/>
+    </g>
+
+    <g class="wheel">
+      <circle cx="140" cy="78" r="18" fill="#0F172A"/>
+      <circle cx="140" cy="78" r="9" fill="#94A3B8"/>
+      <path d="M140 69V87M131 78H149"
+        stroke="#E2E8F0" stroke-width="3"/>
+    </g>
+
+  </svg>`;
+
+}
+
+function bikeSVG(){
+
+  return `
+  <svg viewBox="0 0 180 100">
+
+    <g class="wheel">
+      <circle cx="35" cy="75" r="22"
+        fill="none" stroke="#0F172A" stroke-width="7"/>
+      <path d="M35 55V95M15 75H55"
+        stroke="#94A3B8" stroke-width="2"/>
+    </g>
+
+    <g class="wheel">
+      <circle cx="145" cy="75" r="22"
+        fill="none" stroke="#0F172A" stroke-width="7"/>
+      <path d="M145 55V95M125 75H165"
+        stroke="#94A3B8" stroke-width="2"/>
+    </g>
+
+    <path d="M35 75L65 30L100 75L35 75
+      M65 30L125 30L100 75L145 75L125 30"
+      stroke="#2563EB" stroke-width="7"
+      fill="none" stroke-linejoin="round"/>
+
+    <path d="M125 30L117 10H140"
+      stroke="#334155" stroke-width="6" fill="none"/>
+
+    <rect x="50" y="20" width="35" height="9"
+      rx="4" fill="#0F172A"/>
+
+  </svg>`;
+
+}
+
+/* ==========================================
+   BUILD VISUAL SCENES
+========================================== */
+
+function buildScene(){
+
+  const scene=$("scene");
+
+  if(current===0){
+
+    scene.className="scene bank-scene";
+
+    scene.innerHTML=`
+      <div class="bank-card">
+
+        <div class="bank-lock"></div>
+
+        <small>SMART BANK ACCOUNT</small>
+
+        <div class="bank-balance" id="bankBalance">
+          ₹0
+        </div>
+
+        <div class="bank-chip"></div>
+
+        <div style="font-size:10px;margin-top:12px">
+          PRIVATE BALANCE
+        </div>
+
+      </div>
+
+      <div class="transaction" id="transaction">
+        Waiting for transaction
+      </div>
+    `;
+
+  }
+
+  if(current===1){
+
+    scene.className="scene vehicle-scene";
+
+    scene.innerHTML=`
+      <div class="rental-board">
+        <small id="vehicleName">VEHICLE RENTAL</small>
+        <strong id="rentalCost">₹0</strong>
+        <small id="dailyRate">Daily rate: —</small>
+      </div>
+
+      <div class="road"></div>
+
+      <div class="vehicle" id="vehicle">
+        ${carSVG()}
+      </div>
+    `;
+
+  }
+
+  if(current===2){
+
+    scene.className="scene home-scene";
+
+    scene.innerHTML=`
+      <div class="room-floor"></div>
+      <div class="room-window"></div>
+
+      <div class="bulb" id="bulb"></div>
+
+      <div class="fan" id="fan">
+
+        <svg viewBox="0 0 100 100">
+
+          <g fill="#64748B">
+
+            <path d="M50 50Q15 35 30 10
+              Q45 0 50 50"/>
+
+            <path d="M50 50Q85 35 90 65
+              Q85 85 50 50"/>
+
+            <path d="M50 50Q50 90 20 85
+              Q0 70 50 50"/>
+
+          </g>
+
+          <circle cx="50" cy="50" r="11"
+            fill="#1B365D"/>
+
+        </svg>
+
+      </div>
+
+      <div class="sofa"></div>
+
+      <div class="device-status">
+        <span id="lightStatus">LIGHT: OFF</span>
+        <span id="fanStatus">FAN: OFF</span>
+      </div>
+    `;
+
+  }
+
+  $("sceneMessage").textContent="Run your code to begin.";
+
+}
+
+/* ==========================================
+   OUTPUT NORMALIZATION
+========================================== */
+
+function normalizeLine(line){
+
+  return String(line)
+    .trim()
+    .replace(/\s+/g," ")
+    .replace(/\s*:\s*/g,":")
+    .replace(
+      /-?\d+(?:\.\d+)?/g,
+      number=>String(Number(number))
+    );
+
+}
+
+function getLines(output){
+
+  return String(output)
+    .split(/\r?\n/)
+    .map(line=>line.trim())
+    .filter(Boolean);
+
+}
+
+function outputMatches(actual,expected){
+
+  const lines=getLines(actual);
+
+  return lines.length===expected.length
+    &&lines.every((line,i)=>
+      normalizeLine(line)===normalizeLine(expected[i])
+    );
+
+}
+
+function getOutputNumber(lines,label){
+
+  const line=lines.find(line=>
+    line.toLowerCase().startsWith(label.toLowerCase())
+  );
+
+  if(!line)return null;
+
+  const match=line.match(/:\s*(-?\d+(?:\.\d+)?)/);
+
+  return match?Number(match[1]):null;
+
+}
+
+/* ==========================================
+   ANIMATE ACTUAL PYTHON OUTPUT
+========================================== */
+
+function animate(record){
+
+  clearAnimation();
+  buildScene();
+
+  if(!record)return;
+
+  const lines=getLines(record.output);
+
+  if(current===0){
+
+    const initial=getOutputNumber(
+      lines,"Starting balance"
+    );
+
+    const deposited=getOutputNumber(
+      lines,"After deposit"
+    );
+
+    const final=getOutputNumber(
+      lines,"Final balance"
+    );
+
+    const status=lines.find(line=>
+      line==="Withdrawal successful"
+      ||line==="Withdrawal denied"
+    );
+
+    function updateBalance(value,message,type){
+
+      if(value===null)return;
+
+      $("bankBalance").textContent=
+        "₹"+value.toLocaleString("en-IN");
+
+      $("transaction").textContent=message;
+
+      $("transaction").className=
+        "transaction "+(type||"");
+
+      $("bankBalance").classList.remove("balance-pulse");
+      void $("bankBalance").offsetWidth;
+      $("bankBalance").classList.add("balance-pulse");
+
+      $("sceneMessage").textContent=message;
+
+    }
+
+    schedule(()=>{
+      updateBalance(initial,"Account created","");
+    },100);
+
+    schedule(()=>{
+
+      if(deposited!==null){
+
+        const difference=initial===null
+          ?null:deposited-initial;
+
+        updateBalance(
+          deposited,
+          difference>0
+            ?`Deposit received: ₹${difference}`
+            :"Balance after deposit",
+          difference>0?"success":""
+        );
+
+      }
+
+    },1000);
+
+    schedule(()=>{
+
+      if(status){
+
+        updateBalance(
+          final,
+          status,
+          status==="Withdrawal successful"
+            ?"success":"error"
+        );
+
+      }
+
+    },2100);
+
+  }
+
+  if(current===1){
+
+    const name=lines.find(line=>
+      /^Vehicle\s*:/.test(line)
+    );
+
+    const rate=getOutputNumber(lines,"Daily rate");
+    const total=getOutputNumber(lines,"Total cost");
+
+    $("vehicle").innerHTML=record.values[0]==="bike"
+      ?bikeSVG():carSVG();
+
+    if(name){
+      $("vehicleName").textContent=
+        name.slice(name.indexOf(":")+1).trim();
+    }
+
+    if(rate!==null){
+      $("dailyRate").textContent=`Daily rate: ₹${rate}`;
+    }
+
+    if(total!==null){
+
+      schedule(()=>{
+
+        $("rentalCost").textContent=
+          "₹"+total.toLocaleString("en-IN");
+
+        $("sceneMessage").textContent=
+          `Rental cost for ${record.values[2]} day(s): ₹${total}`;
+
+        $("vehicle").classList.add("drive");
+
+      },300);
+
+      schedule(()=>{
+        $("vehicle").classList.remove("drive");
+        $("vehicle").style.left="calc(100% - 155px)";
+      },1900);
+
+    }
+
+  }
+
+  if(current===2){
+
+    const result=lines.find(line=>
+      /^(Light|Fan) is (ON|OFF)$/.test(line)
+    );
+
+    if(!result){
+
+      $("sceneMessage").textContent=
+        "No recognised device status.";
+
+      return;
+
+    }
+
+    schedule(()=>{
+
+      if(result==="Light is ON"){
+
+        $("bulb").classList.add("on");
+        $("scene").classList.add("lit");
+        $("lightStatus").textContent="LIGHT: ON";
+
+      }
+
+      if(result==="Light is OFF"){
+
+        $("bulb").classList.remove("on");
+        $("scene").classList.remove("lit");
+        $("lightStatus").textContent="LIGHT: OFF";
+
+      }
+
+      if(result==="Fan is ON"){
+
+        $("fan").classList.add("on");
+        $("fanStatus").textContent="FAN: ON";
+
+      }
+
+      if(result==="Fan is OFF"){
+
+        $("fan").classList.remove("on");
+        $("fanStatus").textContent="FAN: OFF";
+
+      }
+
+      $("sceneMessage").textContent=result;
+
+    },300);
+
+  }
+
+}
+
+function replay(){
+
+  if(running||current<0||current>=3)return;
+
+  if(lastRun[current]){
+    animate(lastRun[current]);
+  }else{
+    buildScene();
+  }
+
+}
+
+/* ==========================================
+   PYTHON WEB WORKER
+========================================== */
+
+const workerSource=`
+
+let pyodidePromise=null;
+
+function getPython(){
+
+  if(!pyodidePromise){
+
+    pyodidePromise=(async()=>{
+
+      importScripts(
+        "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
+      );
+
+      return await loadPyodide();
+
+    })();
+
+  }
+
+  return pyodidePromise;
+
+}
+
+self.onmessage=async event=>{
+
+  const {id,code,values,check}=event.data;
+
+  try{
+
+    const py=await getPython();
+
+    py.globals.set(
+      "_oop_payload",
+      JSON.stringify({code,values,check})
+    );
+
+    let result;
+
+    try{
+
+      result=await py.runPythonAsync(\`
+import json
+import io
+import contextlib
+import builtins
+import traceback
+
+payload = json.loads(_oop_payload)
+
+input_values = iter(payload["values"])
+capture = io.StringIO()
+
+def custom_input(prompt=""):
+    try:
+        return next(input_values)
+    except StopIteration:
+        raise EOFError("Your program requested too many inputs.")
+
+custom_builtins = dict(vars(builtins))
+custom_builtins["input"] = custom_input
+
+scope = {
+    "__name__": "__main__",
+    "__builtins__": custom_builtins,
+    "__student_code__": payload["code"]
+}
+
+runtime_error = ""
+check_error = ""
+
+try:
+    with contextlib.redirect_stdout(capture):
+        exec(payload["code"], scope)
+except Exception:
+    runtime_error = traceback.format_exc(limit=3)
+
+if not runtime_error and payload.get("check"):
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            exec(payload["check"], scope)
+    except AssertionError as error:
+        check_error = str(error)
+    except Exception as error:
+        check_error = type(error).__name__ + ": " + str(error)
+
+json.dumps({
+    "output": capture.getvalue(),
+    "runtimeError": runtime_error,
+    "checkError": check_error
+})
+\`);
+
+    }finally{
+
+      py.globals.delete("_oop_payload");
+
+    }
+
+    self.postMessage({
+      id,
+      success:true,
+      result:JSON.parse(String(result))
+    });
+
+  }catch(error){
+
+    self.postMessage({
+      id,
+      success:false,
+      error:String(error.message||error)
+    });
+
+  }
+
+};
+
+`;
+
+function createWorker(){
+
+  const blob=new Blob(
+    [workerSource],
+    {type:"text/javascript"}
+  );
+
+  const url=URL.createObjectURL(blob);
+
+  const w=new Worker(url);
+
+  URL.revokeObjectURL(url);
+
+  return w;
+
+}
+
+function ensureWorker(){
+
+  if(worker)return worker;
+
+  worker=createWorker();
+
+  worker.onmessage=event=>{
+
+    const {id,success,result,error}=event.data;
+
+    const p=pending.get(id);
+
+    if(!p)return;
+
+    clearTimeout(p.timeout);
+    pending.delete(id);
+
+    if(success){
+      p.resolve(result);
+    }else{
+      p.reject(new Error(error));
+    }
+
+  };
+
+  worker.onerror=event=>{
+
+    resetWorker(
+      new Error(event.message||"Python could not start.")
+    );
+
+  };
+
+  return worker;
+
+}
+
+function resetWorker(error){
+
+  if(worker){
+    worker.terminate();
+    worker=null;
+  }
+
+  for(const p of pending.values()){
+
+    clearTimeout(p.timeout);
+    p.reject(error);
+
+  }
+
+  pending.clear();
+
+}
+
+function executePython(code,values,check){
+
+  return new Promise((resolve,reject)=>{
+
+    let w;
+
+    try{
+      w=ensureWorker();
+    }catch(error){
+      reject(error);
+      return;
+    }
+
+    const id=++requestId;
+
+    const timeout=setTimeout(()=>{
+
+      resetWorker(new Error(
+        "Python timed out. Check your code or internet connection."
+      ));
+
+    },45000);
+
+    pending.set(id,{resolve,reject,timeout});
+
+    w.postMessage({
+      id,
+      code,
+      values,
+      check
+    });
+
+  });
+
+}
+
+/* ==========================================
+   CODE VALIDATION
+========================================== */
+
+function setFeedback(message,type=""){
+
+  $("feedback").textContent=message;
+  $("feedback").className="feedback "+type;
+
+}
+
+function updateCompletion(){
+
+  $("nextBtn").disabled=!completed.has(current)||running;
+
+  $("statusTag").textContent=completed.has(current)
+    ?"Challenge completed"
+    :"Challenge in progress";
+
+  renderMap();
+  updateNav();
+  saveProgress();
+
+}
+
+function setRunning(value){
+
+  running=value;
+
+  $("runBtn").disabled=value;
+  $("resetBtn").disabled=value;
+  $("editor").readOnly=value;
+
+  $("runBtn").textContent=value
+    ?"Running..."
+    :"Run Code";
+
+  document.querySelectorAll("#inputGrid input, #inputGrid select")
+    .forEach(input=>input.disabled=value);
+
+  updateCompletion();
+
+}
+
+async function runCode(){
+
+  if(running||current<0||current>=3)return;
+
+  const index=current;
+  const c=challenges[index];
+
+  const code=$("editor").value;
+  const values=getValues();
+
+  if(!validInputs(values)){
+
+    setFeedback(
+      "Enter valid test inputs before running.",
+      "bad"
+    );
+
+    return;
+
+  }
+
+  if(!code.trim()){
+
+    setFeedback("Write your Python code first.","bad");
+    return;
+
+  }
+
+  savedCode[index]=code;
+  savedInputs[index]=values;
+
+  saveProgress();
+
+  setRunning(true);
+
+  setFeedback("Running Python and checking your classes...");
+
+  clearAnimation();
+  buildScene();
+
+  try{
+
+    const result=await executePython(
+      code,
+      values,
+      c.check
+    );
+
+    $("output").textContent=
+      result.output+
+      (result.runtimeError
+        ?"\n"+result.runtimeError
+        :"");
+
+    if(result.runtimeError){
+
+      completed.delete(index);
+
+      setFeedback(
+        "Python error. Check the output above.",
+        "bad"
+      );
+
+      return;
+
+    }
+
+    lastRun[index]={
+      output:result.output,
+      values:[...values]
+    };
+
+    animate(lastRun[index]);
+
+    if(result.checkError){
+
+      completed.delete(index);
+
+      setFeedback(result.checkError,"bad");
+      return;
+
+    }
+
+    if(!outputMatches(
+      result.output,
+      c.expected(values)
+    )){
+
+      completed.delete(index);
+
+      setFeedback(
+        "Your classes passed the checks. Compare your printed output with the expected output.",
+        "bad"
+      );
+
+      return;
+
+    }
+
+    setFeedback("Checking additional test cases...");
+
+    for(const test of c.tests){
+
+      const testResult=await executePython(
+        code,
+        test,
+        c.check
+      );
+
+      if(testResult.runtimeError){
+
+        completed.delete(index);
+
+        setFeedback(
+          "Your program encountered an error with input: "+
+          test.join(", "),
+          "bad"
+        );
+
+        return;
+
+      }
+
+      if(testResult.checkError){
+
+        completed.delete(index);
+
+        setFeedback(testResult.checkError,"bad");
+        return;
+
+      }
+
+      if(!outputMatches(
+        testResult.output,
+        c.expected(test)
+      )){
+
+        completed.delete(index);
+
+        setFeedback(
+          "Check your logic with input: "+
+          test.join(", ")+
+          ". Your program should produce: "+
+          c.expected(test).join(" | "),
+          "bad"
+        );
+
+        return;
+
+      }
+
+    }
+
+    const first=!completed.has(index);
+
+    completed.add(index);
+
+    setFeedback(
+      "Excellent! Your classes, methods and all test cases passed.",
+      "good"
+    );
+
+    if(first&&typeof confetti==="function"){
+
+      confetti({
+        particleCount:110,
+        spread:85,
+        origin:{y:.65},
+        colors:[
+          "#1B365D",
+          "#2563EB",
+          "#60A5FA",
+          "#22C55E",
+          "#FFFFFF"
+        ]
+      });
+
+    }
+
+  }catch(error){
+
+    setFeedback(
+      "Python could not run. "+String(error.message||error),
+      "bad"
+    );
+
+  }finally{
+
+    setRunning(false);
+
+  }
+
+}
+
+/* ==========================================
+   COPY CODE
+========================================== */
+
+async function copyText(code,button){
+
+  try{
+
+    if(navigator.clipboard&&window.isSecureContext){
+
+      await navigator.clipboard.writeText(code);
+
+    }else{
+
+      const helper=document.createElement("textarea");
+
+      helper.value=code;
+      helper.style.position="fixed";
+      helper.style.opacity="0";
+
+      document.body.appendChild(helper);
+
+      helper.select();
+
+      const success=document.execCommand("copy");
+
+      helper.remove();
+
+      if(!success)throw new Error("Copy unavailable");
+
+    }
+
+    const original=button.textContent;
+
+    button.textContent="Copied!";
+    button.disabled=true;
+
+    setTimeout(()=>{
+
+      button.textContent=original;
+      button.disabled=false;
+
+    },1500);
+
+  }catch(error){
+
+    if(current>=0&&current<3){
+
+      $("editor").focus();
+      $("editor").select();
+
+      setFeedback(
+        "Press Ctrl+C to copy the selected Python code."
+      );
+
+    }else{
+
+      alert("Return to the challenge to copy your code manually.");
+
+    }
+
+  }
+
+}
+
+function copyCode(){
+
+  if(current<0||current>=3)return;
+
+  savedCode[current]=$("editor").value;
+
+  saveProgress();
+
+  copyText(
+    $("editor").value,
+    $("copyBtn")
+  );
+
+}
+
+/* ==========================================
+   RESET AND NAVIGATION
+========================================== */
+
+function resetCode(){
+
+  if(running||current<0||current>=3)return;
+
+  if(!confirm("Reset this challenge's Python code?"))return;
+
+  $("editor").value=challenges[current].starter;
+
+  savedCode[current]=$("editor").value;
+
+  completed.delete(current);
+  delete lastRun[current];
+
+  $("output").textContent="Python output will appear here...";
+
+  setFeedback("");
+
+  clearAnimation();
+  buildScene();
+
+  updateCompletion();
+
+}
+
+function nextChallenge(){
+
+  if(running||current<0||!completed.has(current))return;
+
+  savedCode[current]=$("editor").value;
+  savedInputs[current]=getValues();
+
+  saveProgress();
+
+  current++;
+  render();
+
+}
+
+function previous(){
+
+  if(running||current<0)return;
+
+  if(current<3){
+
+    savedCode[current]=$("editor").value;
+    savedInputs[current]=getValues();
+
+    saveProgress();
+
+  }
+
+  current--;
+  render();
+
+}
+
+function forward(){
+
+  if(running)return;
+
+  if(current===-1){
+    start();
+    return;
+  }
+
+  if(current<3)nextChallenge();
+
+}
+
+function updateNav(){
+
+  $("prevNav").disabled=running||current<0;
+
+  $("nextNav").disabled=running||
+    current>=3||
+    (current>=0&&!completed.has(current));
+
+  $("progress").textContent=completed.size;
+
+  $("navInfo").textContent=current<0
+    ?"Python OOP Challenges"
+    :current>=3
+      ?"All Challenges Completed"
+      :`Challenge ${current+1} / 3`;
+
+}
+
+function finish(){
+
+  current=3;
+
+  $("finishCards").replaceChildren();
+
+  challenges.forEach((c,i)=>{
+
+    const card=document.createElement("div");
+    card.className="finish-card";
+
+    const title=document.createElement("h3");
+    title.textContent=c.concept;
+
+    const button=document.createElement("button");
+    button.className="btn light";
+    button.textContent="Copy Python Code";
+
+    button.onclick=()=>copyText(
+      savedCode[i]||"",
+      button
+    );
+
+    card.append(title,button);
+    $("finishCards").appendChild(card);
+
+  });
+
+  show("finish");
+
+  if(typeof confetti==="function"){
+
+    confetti({
+      particleCount:160,
+      spread:100,
+      colors:[
+        "#1B365D",
+        "#2563EB",
+        "#60A5FA",
+        "#22C55E"
+      ]
+    });
+
+  }
+
+}
+
+function restart(){
+
+  if(!confirm("Clear all saved challenge progress?"))return;
+
+  clearAnimation();
+
+  current=-1;
+  completed.clear();
+
+  savedCode={};
+  savedInputs={};
+  lastRun={};
+
+  saveProgress();
+  show("intro");
+
+}
+
+/* ==========================================
+   EDITOR KEYBOARD SUPPORT
+========================================== */
+
+$("editor").addEventListener("input",()=>{
+
+  if(current<0||current>=3)return;
+
+  savedCode[current]=$("editor").value;
+
+  completed.delete(current);
+  delete lastRun[current];
+
+  setFeedback("Run your updated code to verify it.");
+
+  updateCompletion();
+
+});
+
+$("editor").addEventListener("keydown",event=>{
+
+  if(event.key==="Tab"){
+
+    event.preventDefault();
+
+    const editor=event.target;
+
+    editor.setRangeText(
+      "    ",
+      editor.selectionStart,
+      editor.selectionEnd,
+      "end"
+    );
+
+    editor.dispatchEvent(new Event("input"));
+
+  }
+
+  if(event.key==="Enter"){
+
+    const editor=event.target;
+
+    const position=editor.selectionStart;
+
+    const before=editor.value.slice(0,position);
+
+    const line=before.split("\n").pop();
+
+    const indentation=(line.match(/^\s*/)||[""])[0];
+
+    const extra=line.trimEnd().endsWith(":")
+      ?"    ":"";
+
+    event.preventDefault();
+
+    editor.setRangeText(
+      "\n"+indentation+extra,
+      editor.selectionStart,
+      editor.selectionEnd,
+      "end"
+    );
+
+    editor.dispatchEvent(new Event("input"));
+
+  }
+
+});
+
+loadProgress();
+updateNav();
+
+</script>
+
+</body>
+</html>
